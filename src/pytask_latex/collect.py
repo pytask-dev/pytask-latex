@@ -36,6 +36,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from collections.abc import Sequence
 
+    from upath import UPath
+
 
 def latex(
     *,
@@ -228,7 +230,7 @@ def pytask_collect_modify_tasks(session: Session, tasks: list[PTask]) -> None:
         all_products = {
             product.path
             for task in tasks
-            for product in tree_leaves(task.produces)  # ty: ignore[invalid-argument-type]
+            for product in tree_leaves(task.produces)
             if isinstance(product, PPathNode)
         }
         latex_tasks = [task for task in tasks if has_mark(task, "latex")]
@@ -237,7 +239,7 @@ def pytask_collect_modify_tasks(session: Session, tasks: list[PTask]) -> None:
 
 
 def _add_latex_dependencies_retroactively(
-    task: PTask, session: Session, all_products: set[Path]
+    task: PTask, session: Session, all_products: set[Path | UPath]
 ) -> None:
     """Add dependencies from LaTeX document to task.
 
@@ -275,9 +277,7 @@ def _add_latex_dependencies_retroactively(
     # Remove duplicated dependencies which have already been added by the user and those
     # which do not exist.
     task_deps = {
-        i.path
-        for i in tree_leaves(task.depends_on)  # ty: ignore[invalid-argument-type]
-        if isinstance(i, PPathNode)
+        i.path for i in tree_leaves(task.depends_on) if isinstance(i, PPathNode)
     }
     additional_deps = scanned_deps - task_deps
     new_deps = [i for i in additional_deps if i in all_products or i.exists()]
@@ -298,9 +298,9 @@ def _add_latex_dependencies_retroactively(
                 task_name=task.name,
             ),
         ),
-        new_deps,  # ty: ignore[invalid-argument-type]
+        new_deps,
     )
-    task.depends_on["_scanned_dependencies"] = collected_dependencies  # ty: ignore[invalid-assignment]
+    task.depends_on["_scanned_dependencies"] = collected_dependencies
 
     # Mark the task as being delayed to avoid conflicts with unmatched dependencies.
     task.markers.append(Mark("try_last", (), {}))
