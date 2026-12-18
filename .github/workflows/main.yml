@@ -87,3 +87,14 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage.xml
+
+  all-tests-passed:
+    name: All tests passed
+    needs: run-tests
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check test matrix result
+        env:
+          RESULT: ${{ needs.run-tests.result }}
+        run: test "$RESULT" = success
