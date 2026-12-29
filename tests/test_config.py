@@ -24,8 +24,11 @@ def test_default_configuration(tmp_path):
 
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_latex_dependencies"] is True
-    assert session.config["infer_latex_dependencies"] is True
-    origin = cast("Any", session.config).get_origin("infer_latex_dependencies")
+    view = cast("Any", session.config).for_plugin("latex")
+    assert view.get_value("infer_latex_dependencies") is True
+    origin = cast("Any", session.config).get_origin(
+        "plugins.latex.infer_latex_dependencies"
+    )
     assert origin.layer == "default"
 
 
@@ -45,8 +48,9 @@ def test_canonical_config_file(tmp_path):
 
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_latex_dependencies"] is False
-    assert session.config["infer_latex_dependencies"] is False
-    origin = cast("Any", session.config).get_origin("infer_latex_dependencies")
+    origin = cast("Any", session.config).get_origin(
+        "plugins.latex.infer_latex_dependencies"
+    )
     assert origin.layer == "file"
 
 

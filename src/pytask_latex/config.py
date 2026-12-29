@@ -25,7 +25,3 @@ def pytask_config_schema(schema: Any) -> None:
 def pytask_parse_config(config: Any) -> None:
     """Register the latex marker in the configuration."""
     config["markers"]["latex"] = "Tasks which compile LaTeX documents."
-    infer_latex_dependencies = config.for_plugin("latex").get_value(
-        "infer_latex_dependencies"
-    )
-    config["infer_latex_dependencies"] = infer_latex_dependencies
