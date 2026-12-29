@@ -227,8 +227,7 @@ def pytask_collect_task(
 @hookimpl
 def pytask_collect_modify_tasks(session: Session, tasks: list[PTask]) -> None:
     """Add dependencies from from LaTeX documents to tasks."""
-    view = session.config.for_plugin("latex")
-    if view.get_value(INFER_DEPENDENCIES):
+    if session.config.get_value(INFER_DEPENDENCIES):
         all_products = {
             product.path
             for task in tasks

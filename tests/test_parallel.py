@@ -61,7 +61,7 @@ def test_parallel_parametrization_over_source_files_w_loop(runner, tmp_path):
     """
     tmp_path.joinpath("document_2.tex").write_text(textwrap.dedent(latex_source))
     result = runner.invoke(cli, [tmp_path.as_posix(), "-n", 2])
-    assert result.exit_code == ExitCode.OK
+    assert result.exit_code == ExitCode.OK, result.output
 
 
 @xfail_on_remote
@@ -72,12 +72,13 @@ def test_parallel_parametrization_over_source_file_w_loop(runner, tmp_path):
     from pytask import mark, task
     from pytask_latex import compilation_steps as cs
 
+    # Separate job names keep the two latexmk processes from sharing auxiliary files.
     for ending in ("pdf", "dvi"):
 
         @task
         @mark.latex(
             script="document.tex",
-            document=f"document.{ending}",
+            document=f"document_{ending}.{ending}",
             compilation_steps=cs.latexmk(
                 (f"--{ending}", "--interaction=nonstopmode", "--synctex=1", "--cd")
             )
@@ -95,4 +96,4 @@ def test_parallel_parametrization_over_source_file_w_loop(runner, tmp_path):
     """
     tmp_path.joinpath("document.tex").write_text(textwrap.dedent(latex_source))
     result = runner.invoke(cli, [tmp_path.as_posix(), "-n", 2])
-    assert result.exit_code == ExitCode.OK
+    assert result.exit_code == ExitCode.OK, result.output
