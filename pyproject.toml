@@ -25,7 +25,7 @@ license = { text = "MIT" }
 
 [project.urls]
 Homepage = "https://github.com/pytask-dev/pytask-latex"
-Changelog = "https://github.com/pytask-dev/pytask-latex/blob/main/CHANGES.md"
+Changelog = "https://github.com/pytask-dev/pytask-latex/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/pytask-dev/pytask-latex"
 Github = "https://github.com/pytask-dev/pytask-latex"
 Tracker = "https://github.com/pytask-dev/pytask-latex/issues"
