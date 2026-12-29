@@ -7,10 +7,11 @@ import warnings
 
 import pytest
 from pytask import ExitCode
-from pytask import OptionKey
 from pytask import PytaskWarning
 from pytask import build
 from pytask import cli
+
+from pytask_latex.config import INFER_DEPENDENCIES
 
 
 def test_marker_is_configured(tmp_path):
@@ -24,10 +25,7 @@ def test_default_configuration(tmp_path):
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_dependencies"] is True
     config = session.config
-    view = config.for_plugin("latex")
-    handle = OptionKey("infer_dependencies", namespace="latex")
-    assert handle == "plugins.latex.infer_dependencies"
-    assert view.get_value(handle) is True
+    assert config[INFER_DEPENDENCIES] is True
     origin = config.get_origin("plugins.latex.infer_dependencies")
     assert origin is not None
     assert origin.layer == "default"

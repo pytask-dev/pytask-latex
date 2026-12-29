@@ -4,23 +4,22 @@ from __future__ import annotations
 
 from pytask import Config
 from pytask import ConfigSchema
-from pytask import OptionKey
+from pytask import Option
 from pytask import hookimpl
 
-INFER_DEPENDENCIES: OptionKey[bool] = OptionKey("infer_dependencies", namespace="latex")
+INFER_DEPENDENCIES = Option[bool](
+    "plugins.latex.infer_dependencies",
+    default=True,
+    type=bool,
+    help="Infer LaTeX dependencies with latex-dependency-scanner.",
+    aliases=("infer_latex_dependencies",),
+)
 
 
 @hookimpl
 def pytask_config_schema(schema: ConfigSchema) -> None:
     """Register typed configuration options for pytask-latex."""
-    plugin_schema = schema.for_plugin("latex")
-    plugin_schema.add_option(
-        INFER_DEPENDENCIES,
-        default=True,
-        type=bool,
-        help="Infer LaTeX dependencies with latex-dependency-scanner.",
-        aliases=("infer_latex_dependencies",),
-    )
+    schema.register(INFER_DEPENDENCIES)
 
 
 @hookimpl
