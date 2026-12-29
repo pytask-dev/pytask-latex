@@ -14,6 +14,7 @@ A compilation step constructor must yield a function with this signature.
 from __future__ import annotations
 
 import logging
+import shlex
 import subprocess
 from typing import TYPE_CHECKING
 from typing import Any
@@ -42,14 +43,15 @@ def latexmk(
         job_name_opt = [f"--jobname={path_to_document.stem}"]
         out_dir_opt = [f"--output-directory={path_to_document.parent.as_posix()}"]
         cmd = ["latexmk", *options, *job_name_opt, *out_dir_opt, path_to_tex.as_posix()]
-        logger.info("Running latexmk command: %s", " ".join(cmd))
+        command = shlex.join(cmd)
+        logger.info("Running latexmk command: %s", command)
         try:
             subprocess.run(cmd, check=True)  # noqa: S603
         except subprocess.CalledProcessError as error:
             msg = (
-                f"latexmk failed with exit code {error.returncode} while compiling "
-                f"script {path_to_tex.as_posix()} into document "
-                f"{path_to_document.as_posix()} (job name '{path_to_document.stem}')."
+                f"{path_to_tex.name} failed with exit code {error.returncode}.\n\n"
+                f"Command:\n{command}\n\n"
+                f"Document: {path_to_document.as_posix()}"
             )
             raise RuntimeError(msg) from error
 
