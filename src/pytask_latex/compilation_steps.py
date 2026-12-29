@@ -13,6 +13,7 @@ A compilation step constructor must yield a function with this signature.
 
 from __future__ import annotations
 
+import logging
 import subprocess
 from typing import TYPE_CHECKING
 from typing import Any
@@ -22,6 +23,8 @@ from pytask_latex.utils import to_list
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 def latexmk(
@@ -39,6 +42,15 @@ def latexmk(
         job_name_opt = [f"--jobname={path_to_document.stem}"]
         out_dir_opt = [f"--output-directory={path_to_document.parent.as_posix()}"]
         cmd = ["latexmk", *options, *job_name_opt, *out_dir_opt, path_to_tex.as_posix()]
-        subprocess.run(cmd, check=True)  # noqa: S603
+        logger.info("Running latexmk command: %s", " ".join(cmd))
+        try:
+            subprocess.run(cmd, check=True)  # noqa: S603
+        except subprocess.CalledProcessError as error:
+            msg = (
+                f"latexmk failed with exit code {error.returncode} while compiling "
+                f"script {path_to_tex.as_posix()} into document "
+                f"{path_to_document.as_posix()} (job name '{path_to_document.stem}')."
+            )
+            raise RuntimeError(msg) from error
 
     return run_latexmk
