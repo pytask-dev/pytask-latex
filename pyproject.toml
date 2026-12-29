@@ -101,3 +101,8 @@ unused-ignore-comment = "ignore"
 [tool.pytest.ini_options]
 testpaths = ["src", "tests"]
 norecursedirs = [".idea", ".tox"]
+
+# Development only. After pytask 0.8 is released, raise the dependency minimum to
+# ``pytask>=0.8.0`` and remove this local source override before publishing.
+[tool.uv.sources]
+pytask = { git = "https://github.com/pytask-dev/pytask.git", rev = "28209e8d6728603c5fd355906d8d6a04e3778d14" }

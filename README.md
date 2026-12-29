@@ -200,9 +200,13 @@ pytask-latex tries to scan your LaTeX document for included files with the help 
 the following configuration value is true which is also the default.
 
 ```toml
-[tool.pytask.ini_options]
+[tool.pytask.plugins.latex]
 infer_latex_dependencies = true
 ```
+
+The legacy flat `infer_latex_dependencies` key in `[tool.pytask]` or
+`[tool.pytask.ini_options]` is still supported but emits a deprecation warning. Run
+`pytask config migrate` to move legacy flat keys into `[tool.pytask.plugins.latex]`.
 
 Since the package is in its early development phase and LaTeX provides a myriad of ways
 to include files as well as providing shortcuts for paths (e.g., `\graphicspath`), there
