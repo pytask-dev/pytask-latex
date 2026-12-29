@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import warnings
-from contextlib import suppress
 from pathlib import Path
 from subprocess import CalledProcessError
 from typing import TYPE_CHECKING
@@ -85,35 +84,7 @@ def compile_latex_document(
     except CalledProcessError as e:
         step_name = getattr(step, "__name__", step.__class__.__name__)
         msg = f"Compilation step {step_name} failed."
-        match e.cmd:
-            case ["latexmk", *_]:
-                # A failed lookup must not hide the compiler error.
-                with suppress(OSError):
-                    msg += _get_auxiliary_file_hint(_path_to_tex, _path_to_document)
         raise RuntimeError(msg) from e
-
-
-def _get_auxiliary_file_hint(path_to_tex: Path, path_to_document: Path) -> str:
-    """Identify possible leftovers from compiling in the source directory."""
-    source = path_to_tex.parent
-    if source.resolve() == path_to_document.parent.resolve():
-        return ""
-
-    # Editors normally use the script name, but we pass the output stem as jobname.
-    candidates = (
-        source / f"{stem}{suffix}"
-        for stem in sorted({path_to_tex.stem, path_to_document.stem})
-        for suffix in (".aux", ".fdb_latexmk", ".fls", ".toc")
-    )
-    files = [path.name for path in candidates if path.is_file()]
-    if not files:
-        return ""
-
-    return (
-        f" Auxiliary files in the source directory {source} ({', '.join(files)}) "
-        "can interfere with compilation into a separate directory. If they are "
-        "from an earlier build, move them aside and try again."
-    )
 
 
 @hookimpl

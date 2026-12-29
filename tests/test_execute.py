@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import textwrap
 from pathlib import Path
-from subprocess import CalledProcessError
 from typing import cast
 
 import pytest
@@ -13,7 +12,6 @@ from pytask import Task
 from pytask import build
 from pytask import cli
 
-from pytask_latex.collect import compile_latex_document
 from pytask_latex.execute import pytask_execute_task_setup
 from tests.conftest import TEST_RESOURCES
 from tests.conftest import needs_latexmk
@@ -35,41 +33,6 @@ def test_pytask_execute_task_setup(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="latexmk is needed"):
         pytask_execute_task_setup(task)
-
-
-@pytest.mark.parametrize(
-    ("script", "document", "command", "expected"),
-    [
-        ("paper.tex", "bld/paper.pdf", "latexmk", ["paper.aux", "paper.fls"]),
-        (
-            "paper.tex",
-            "bld/final.pdf",
-            "latexmk",
-            ["final.fdb_latexmk", "paper.aux", "paper.fls"],
-        ),
-        ("paper.tex", "paper.pdf", "latexmk", []),
-        ("unrelated.tex", "bld/unrelated.pdf", "latexmk", []),
-        ("paper.tex", "bld/paper.pdf", "custom", []),
-    ],
-)
-def test_auxiliary_files_on_failure(tmp_path, script, document, command, expected):
-    """Report only relevant files without deleting them or hiding the failure."""
-    files = ["paper.aux", "paper.fls", "final.fdb_latexmk", "other.aux", "paper.bbl"]
-    for name in files:
-        (tmp_path / name).touch()
-
-    def compile_step(**_kwargs):
-        raise CalledProcessError(1, [command])
-
-    with pytest.raises(RuntimeError, match="compile_step failed") as exc:
-        compile_latex_document([compile_step], tmp_path / script, tmp_path / document)
-
-    assert isinstance(exc.value.__cause__, CalledProcessError)
-    message = str(exc.value)
-    assert ("move them aside" in message) == bool(expected)
-    for name in files:
-        assert (name in message) == (name in expected)
-        assert (tmp_path / name).is_file()
 
 
 @needs_latexmk
