@@ -4,11 +4,9 @@ import json
 import textwrap
 import tomllib
 import warnings
-from typing import cast
 
 import pytest
 from pytask import ExitCode
-from pytask import LegacyConfigDict
 from pytask import OptionKey
 from pytask import PytaskWarning
 from pytask import build
@@ -25,7 +23,7 @@ def test_default_configuration(tmp_path):
 
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_dependencies"] is True
-    config = cast("LegacyConfigDict", session.config)
+    config = session.config
     view = config.for_plugin("latex")
     handle = OptionKey("infer_dependencies", namespace="latex")
     assert handle == "plugins.latex.infer_dependencies"
@@ -51,9 +49,7 @@ def test_canonical_config_file(tmp_path):
 
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_dependencies"] is False
-    origin = cast("LegacyConfigDict", session.config).get_origin(
-        "plugins.latex.infer_dependencies"
-    )
+    origin = session.config.get_origin("plugins.latex.infer_dependencies")
     assert origin is not None
     assert origin.layer == "file"
 
