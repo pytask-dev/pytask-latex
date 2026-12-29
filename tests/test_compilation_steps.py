@@ -145,6 +145,50 @@ def test_compile_latex_document_preserves_latexmk_context(tmp_path, monkeypatch)
     assert exc_info.value.__cause__ is error
 
 
+@pytest.mark.parametrize(
+    ("script", "document", "expected"),
+    [
+        ("paper.tex", "bld/paper.pdf", ["paper.aux", "paper.fls", "paper.toc"]),
+        (
+            "paper.tex",
+            "bld/final.pdf",
+            ["final.fdb_latexmk", "paper.aux", "paper.fls", "paper.toc"],
+        ),
+        ("paper.tex", "paper.pdf", []),
+        ("unrelated.tex", "bld/unrelated.pdf", []),
+    ],
+)
+def test_latexmk_auxiliary_files_on_failure(
+    tmp_path, monkeypatch, script, document, expected
+):
+    files = [
+        "paper.aux",
+        "paper.fls",
+        "paper.toc",
+        "final.fdb_latexmk",
+        "other.aux",
+        "paper.bbl",
+    ]
+    for name in files:
+        (tmp_path / name).touch()
+
+    error = subprocess.CalledProcessError(returncode=1, cmd=["latexmk"])
+    monkeypatch.setattr(
+        "pytask_latex.compilation_steps.subprocess.run", Mock(side_effect=error)
+    )
+    with pytest.raises(RuntimeError, match="failed with exit code 1") as exc_info:
+        compile_latex_document(
+            [compilation_steps.latexmk()], tmp_path / script, tmp_path / document
+        )
+
+    assert exc_info.value.__cause__ is error
+    message = str(exc_info.value)
+    assert ("move them aside" in message) == bool(expected)
+    for name in files:
+        assert (name in message) == (name in expected)
+        assert (tmp_path / name).is_file()
+
+
 def _build_cli_options():
     command = cli.commands.get("build")
     if command is None:

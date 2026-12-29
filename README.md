@@ -191,6 +191,14 @@ for format_ in ("pdf", "dvi"):
         pass
 ```
 
+### Compiling into a separate directory
+
+If your editor builds the document next to the `.tex` file, it may leave auxiliary files
+that interfere with a later build in a separate directory. When `latexmk` fails,
+pytask-latex reports matching `.aux`, `.fdb_latexmk`, `.fls`, and `.toc` files in the
+source directory. If they came from the editor, move them aside and retry. You can
+configure the editor to use the same output directory as pytask-latex.
+
 ## Configuration
 
 *`infer_latex_dependencies`*
