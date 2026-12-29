@@ -6,11 +6,12 @@ releases are available on [Anaconda.org](https://anaconda.org/conda-forge/pytask
 
 ## Unreleased
 
-- Adopt pytask's typed configuration schema. `infer_latex_dependencies` is now
-  configured in `[tool.pytask.plugins.latex]`; the legacy flat key remains supported as
-  a deprecated alias in pytask 0.8 and will be removed in pytask 0.9. It can be moved
-  with `pytask config migrate`, which remains available in pytask 0.9 and is planned to
-  be removed in pytask 0.10 unless still needed.
+- Adopt pytask's typed configuration schema. `plugins.latex.infer_dependencies` is now
+  configured in `[tool.pytask.plugins.latex]`; the legacy flat key
+  `infer_latex_dependencies` remains supported as a deprecated alias in pytask 0.8 and
+  will be removed in pytask 0.9. It can be moved with `pytask config migrate`, which
+  remains available in pytask 0.9 and is planned to be removed in pytask 0.10 unless
+  still needed. Requires `pytask>=0.8.0`.
 - {pull}`139` raises the minimum supported Python version to 3.11.
 - {pull}`93` drops support for Python 3.8 and 3.9 and adds support for Python 3.14.
 - {pull}`94` switches type checking to ty.

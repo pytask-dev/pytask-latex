@@ -7,8 +7,10 @@ from pathlib import Path
 from subprocess import CalledProcessError
 from typing import TYPE_CHECKING
 from typing import Any
+from typing import cast
 
 import latex_dependency_scanner as lds
+from pytask import LegacyConfigDict
 from pytask import Mark
 from pytask import NodeInfo
 from pytask import NodeNotCollectedError
@@ -30,6 +32,7 @@ from pytask.tree_util import tree_leaves
 from pytask.tree_util import tree_map
 
 from pytask_latex import compilation_steps as cs
+from pytask_latex.config import INFER_DEPENDENCIES
 from pytask_latex.utils import to_list
 
 if TYPE_CHECKING:
@@ -226,7 +229,8 @@ def pytask_collect_task(
 @hookimpl
 def pytask_collect_modify_tasks(session: Session, tasks: list[PTask]) -> None:
     """Add dependencies from from LaTeX documents to tasks."""
-    if session.config["plugins.latex.infer_latex_dependencies"]:
+    view = cast("LegacyConfigDict", session.config).for_plugin("latex")
+    if view.get_value(INFER_DEPENDENCIES):
         all_products = {
             product.path
             for task in tasks
