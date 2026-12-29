@@ -12,6 +12,8 @@ releases are available on [Anaconda.org](https://anaconda.org/conda-forge/pytask
   will be removed in pytask 0.9. It can be moved with `pytask config migrate`, which
   remains available in pytask 0.9 and is planned to be removed in pytask 0.10 unless
   still needed. Requires `pytask>=0.8.0`.
+- {pull}`152` logs latexmk commands at INFO and reports source and document paths,
+  commands, and exit codes when latexmk fails.
 - {pull}`139` raises the minimum supported Python version to 3.11.
 - {pull}`93` drops support for Python 3.8 and 3.9 and adds support for Python 3.14.
 - {pull}`94` switches type checking to ty.
