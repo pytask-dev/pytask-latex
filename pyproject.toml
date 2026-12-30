@@ -1,103 +1,84 @@
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+requires = [ "hatch-vcs", "hatchling" ]
 
 [project]
 name = "pytask-latex"
 description = "Compile LaTeX documents with pytask."
-classifiers = [
-    "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-]
-requires-python = ">=3.11"
-dependencies = [
-    "latex-dependency-scanner>=0.1.3",
-    "pluggy>=1.0.0",
-    "pytask>=0.4.0",
-]
-dynamic = ["version"]
-authors = [{ name = "Tobias Raabe", email = "raabe@poste.de" }]
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { text = "MIT" }
-
-[project.urls]
-Homepage = "https://github.com/pytask-dev/pytask-latex"
-Changelog = "https://github.com/pytask-dev/pytask-latex/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/pytask-dev/pytask-latex"
-Github = "https://github.com/pytask-dev/pytask-latex"
-Tracker = "https://github.com/pytask-dev/pytask-latex/issues"
+authors = [ { name = "Tobias Raabe", email = "raabe@poste.de" } ]
+requires-python = ">=3.11"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dynamic = [ "version" ]
+dependencies = [
+  "latex-dependency-scanner>=0.1.3",
+  "pluggy>=1",
+  "pytask>=0.4",
+]
+urls.Changelog = "https://github.com/pytask-dev/pytask-latex/blob/main/CHANGELOG.md"
+urls.Documentation = "https://github.com/pytask-dev/pytask-latex"
+urls.Github = "https://github.com/pytask-dev/pytask-latex"
+urls.Homepage = "https://github.com/pytask-dev/pytask-latex"
+urls.Tracker = "https://github.com/pytask-dev/pytask-latex/issues"
+entry-points.pytask.pytask_latex = "pytask_latex.plugin"
 
 [dependency-groups]
-test = ["pytest", "pytest-cov", "pytest-xdist"]
+test = [ "pytest", "pytest-cov", "pytest-xdist" ]
 typing = [
-    "pytask-parallel",
-    "ty>=0.0.8",
+  "pytask-parallel",
+  "ty>=0.0.8",
 ]
 
-[project.entry-points.pytask]
-pytask_latex = "pytask_latex.plugin"
-
-[tool.hatch.build.hooks.vcs]
-version-file = "src/pytask_latex/_version.py"
-
-[tool.hatch.build.targets.sdist]
-exclude = ["tests"]
-only-packages = true
-
-[tool.hatch.build.targets.wheel]
-exclude = ["tests"]
-only-packages = true
-
-[tool.hatch.version]
-source = "vcs"
-
-[tool.hatch.metadata]
-allow-direct-references = true
+[tool.hatch]
+version.source = "vcs"
+metadata.allow-direct-references = true
+build.hooks.vcs.version-file = "src/pytask_latex/_version.py"
+build.targets.wheel.exclude = [ "tests" ]
+build.targets.sdist.exclude = [ "tests" ]
+build.targets.sdist.only-packages = true
+build.targets.wheel.only-packages = true
 
 [tool.ruff]
 fix = true
 unsafe-fixes = true
-
-[tool.ruff.lint]
-extend-ignore = [
-    "ANN401", # Allow typing.Any.
-    "COM812", # Comply with ruff-format
-    "CPY001", # Copyright notices are not required.
-    "ISC001", # Comply with ruff-format
+lint.select = [ "ALL" ]
+lint.extend-ignore = [
+  "ANN401", # Allow typing.Any.
+  "COM812", # Comply with ruff-format
+  "CPY001", # Copyright notices are not required.
+  "ISC001", # Comply with ruff-format
 ]
-select = ["ALL"]
+lint.per-file-ignores."tests/*" = [ "ANN", "D", "S101" ]
+lint.isort.force-single-line = true
+lint.pydocstyle.convention = "numpy"
 
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D", "ANN", "S101"]
-
-[tool.ruff.lint.isort]
-force-single-line = true
-
-[tool.ruff.lint.pydocstyle]
-convention = "numpy"
-
-[tool.ty.rules]
-unused-ignore-comment = "error"
-
-[tool.ty.terminal]
-error-on-warning = true
+[tool.ty]
+rules.unused-ignore-comment = "error"
+terminal.error-on-warning = true
 
 [[tool.ty.overrides]]
-include = ["src/**/_version.py"]
+include = [ "src/**/_version.py" ]
 
 [tool.ty.overrides.rules]
 invalid-type-form = "ignore"
 
 [[tool.ty.overrides]]
-include = ["src/**/__init__.py"]
+include = [ "src/**/__init__.py" ]
 
 [tool.ty.overrides.rules]
 unused-ignore-comment = "ignore"
 
-
-[tool.pytest.ini_options]
-testpaths = ["src", "tests"]
-norecursedirs = [".idea", ".tox"]
+[tool.pytest]
+ini_options.testpaths = [ "src", "tests" ]
+ini_options.norecursedirs = [ ".idea", ".tox" ]
