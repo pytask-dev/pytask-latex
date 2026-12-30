@@ -72,8 +72,8 @@ def test_legacy_flat_key_warns_deprecation(tmp_path, table):
     assert any("plugins.latex.infer_dependencies" in message for message in messages)
 
 
-@pytest.mark.parametrize(("raw", "expected"), [("false", False), ("true", True)])
-def test_string_boolean_values_are_parsed_strictly(tmp_path, raw, expected):
+@pytest.mark.parametrize("raw", ["false", "true"])
+def test_quoted_boolean_values_are_rejected(tmp_path, raw):
     tmp_path.joinpath("pyproject.toml").write_text(
         textwrap.dedent(
             f"""
@@ -85,8 +85,7 @@ def test_string_boolean_values_are_parsed_strictly(tmp_path, raw, expected):
 
     session = build(paths=tmp_path)
 
-    assert session.exit_code == ExitCode.OK
-    assert session.config["plugins.latex.infer_dependencies"] is expected
+    assert session.exit_code == ExitCode.CONFIGURATION_FAILED
 
 
 def test_invalid_config_value_is_rejected(tmp_path, runner):
