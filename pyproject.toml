@@ -105,4 +105,4 @@ norecursedirs = [".idea", ".tox"]
 # Development only. Pin the unreleased core until pytask 0.8 is published; remove
 # this local source override before publishing.
 [tool.uv.sources]
-pytask = { git = "https://github.com/pytask-dev/pytask.git", rev = "25632ade0e32c8f542a2b745686c913ea0405963" }
+pytask = { git = "https://github.com/pytask-dev/pytask.git", rev = "57cd83398ac95cf637b3e578b2f470a72d829bce" }

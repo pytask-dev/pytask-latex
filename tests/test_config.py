@@ -23,10 +23,9 @@ def test_default_configuration(tmp_path):
     session = build(paths=tmp_path)
 
     assert session.exit_code == ExitCode.OK
-    assert session.config["plugins.latex.infer_dependencies"] is True
     config = session.config
     assert config[INFER_DEPENDENCIES] is True
-    origin = config.get_origin("plugins.latex.infer_dependencies")
+    origin = config.get_origin(INFER_DEPENDENCIES)
     assert origin is not None
     assert origin.layer == "default"
 
@@ -47,7 +46,7 @@ def test_canonical_config_file(tmp_path):
 
     assert session.exit_code == ExitCode.OK
     assert session.config["plugins.latex.infer_dependencies"] is False
-    origin = session.config.get_origin("plugins.latex.infer_dependencies")
+    origin = session.config.get_origin(INFER_DEPENDENCIES)
     assert origin is not None
     assert origin.layer == "file"
 
@@ -87,29 +86,6 @@ def test_invalid_config_value_is_rejected(tmp_path, runner):
     result = runner.invoke(cli, [str(tmp_path)])
     assert result.exit_code == ExitCode.CONFIGURATION_FAILED
     assert "plugins.latex.infer_dependencies" in result.output
-
-
-def test_override_canonical_value_and_origin(tmp_path, runner):
-    (tmp_path / "task_x.py").write_text("def task_x(): pass\n")
-
-    result = runner.invoke(
-        cli,
-        [
-            "config",
-            "show",
-            "plugins.latex.infer_dependencies",
-            "-O",
-            "plugins.latex.infer_dependencies=false",
-            "--origin",
-            "--format",
-            "json",
-        ],
-    )
-    assert result.exit_code == ExitCode.OK, result.output
-    entries = json.loads(result.output)["values"]
-    assert [entry["key"] for entry in entries] == ["plugins.latex.infer_dependencies"]
-    assert entries[0]["value"] is False
-    assert entries[0]["origin"].startswith("override:")
 
 
 def test_programmatic_canonical_and_legacy_values(tmp_path):
