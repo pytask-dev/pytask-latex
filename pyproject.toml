@@ -51,7 +51,7 @@ build.targets.wheel.only-packages = true
 
 [tool.uv]
 # Remove the development pin when pytask 0.8 is released.
-sources.pytask = { git = "https://github.com/pytask-dev/pytask.git", rev = "1b3f26978ed74967c46db983ffba103900bb3df5" }
+sources.pytask = { git = "https://github.com/pytask-dev/pytask.git", rev = "051ca0944ab8fecbb440843084d2a60c7c798421" }
 
 [tool.ruff]
 fix = true
