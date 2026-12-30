@@ -10,7 +10,6 @@ from pytask import hookimpl
 INFER_DEPENDENCIES = Option[bool](
     "plugins.latex.infer_dependencies",
     default=True,
-    type=bool,
     help="Infer LaTeX dependencies with latex-dependency-scanner.",
     aliases=("infer_latex_dependencies",),
 )

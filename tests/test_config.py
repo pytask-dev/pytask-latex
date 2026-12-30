@@ -72,6 +72,23 @@ def test_legacy_flat_key_warns_deprecation(tmp_path, table):
     assert any("plugins.latex.infer_dependencies" in message for message in messages)
 
 
+@pytest.mark.parametrize(("raw", "expected"), [("false", False), ("true", True)])
+def test_string_boolean_values_are_parsed_strictly(tmp_path, raw, expected):
+    tmp_path.joinpath("pyproject.toml").write_text(
+        textwrap.dedent(
+            f"""
+            [tool.pytask.plugins.latex]
+            infer_dependencies = "{raw}"
+            """
+        )
+    )
+
+    session = build(paths=tmp_path)
+
+    assert session.exit_code == ExitCode.OK
+    assert session.config["plugins.latex.infer_dependencies"] is expected
+
+
 def test_invalid_config_value_is_rejected(tmp_path, runner):
     (tmp_path / "task_x.py").write_text("def task_x(): pass\n")
     tmp_path.joinpath("pyproject.toml").write_text(
