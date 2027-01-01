@@ -11,12 +11,12 @@ INFER_DEPENDENCIES = Option[bool](
     "plugins.latex.infer_dependencies",
     default=True,
     help="Infer LaTeX dependencies with latex-dependency-scanner.",
-    aliases=("infer_latex_dependencies",),
+    deprecated_aliases=("infer_latex_dependencies",),
 )
 
 
 @hookimpl
-def pytask_config_schema(schema: ConfigSchema) -> None:
+def pytask_register_config_options(schema: ConfigSchema) -> None:
     """Register typed configuration options for pytask-latex."""
     schema.register(INFER_DEPENDENCIES)
 

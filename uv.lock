@@ -485,8 +485,8 @@ wheels = [
 
 [[package]]
 name = "pytask"
-version = "0.7.2.dev104+gb22280865"
-source = { git = "https://github.com/pytask-dev/pytask.git?rev=b2228086513825b45b342db63755c07aaf273143#b2228086513825b45b342db63755c07aaf273143" }
+version = "0.7.2.dev105+g6227ff3cf"
+source = { git = "https://github.com/pytask-dev/pytask.git?rev=6227ff3cf435136cde4c1482786d0fc7d84ec645#6227ff3cf435136cde4c1482786d0fc7d84ec645" }
 dependencies = [
     { name = "click" },
     { name = "click-default-group" },
@@ -524,7 +524,7 @@ typing = [
 requires-dist = [
     { name = "latex-dependency-scanner", specifier = ">=0.1.3" },
     { name = "pluggy", specifier = ">=1" },
-    { name = "pytask", git = "https://github.com/pytask-dev/pytask.git?rev=b2228086513825b45b342db63755c07aaf273143" },
+    { name = "pytask", git = "https://github.com/pytask-dev/pytask.git?rev=6227ff3cf435136cde4c1482786d0fc7d84ec645" },
 ]
 
 [package.metadata.requires-dev]
