@@ -6,18 +6,24 @@ releases are available on [Anaconda.org](https://anaconda.org/conda-forge/pytask
 
 ## Unreleased
 
-- [#151](https://github.com/pytask-dev/pytask-latex/pull/151) updates the configuration registration API and deprecated aliases.
+- [#151](https://github.com/pytask-dev/pytask-latex/pull/151) updates the configuration
+  registration API and deprecated aliases.
 
 - Adopt pytask's typed configuration schema. `plugins.latex.infer_dependencies` is now
   configured in `[tool.pytask.plugins.latex]`; the legacy flat key
-  `infer_latex_dependencies` remains supported as a deprecated alias in pytask 0.8. It can be moved with `pytask config migrate`, which
-  remains available in pytask 0.9 and is planned to be removed in pytask 0.10 unless
-  still needed. Requires `pytask>=0.8.0`.
+  `infer_latex_dependencies` remains supported as a deprecated alias in pytask 0.8. It
+  can be moved with `pytask config migrate`, which remains available in pytask 0.9 and
+  is planned to be removed in pytask 0.10 unless still needed. Requires `pytask>=0.8.0`.
+
 - {pull}`152` logs latexmk commands at INFO and reports source and document paths,
   commands, and exit codes when latexmk fails.
+
 - {pull}`139` raises the minimum supported Python version to 3.11.
+
 - {pull}`93` drops support for Python 3.8 and 3.9 and adds support for Python 3.14.
+
 - {pull}`94` switches type checking to ty.
+
 - {pull}`95` updates pre-commit hooks.
 
 ## 0.4.3 - 2025-06-01
