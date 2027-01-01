@@ -11,9 +11,7 @@ releases are available on [Anaconda.org](https://anaconda.org/conda-forge/pytask
 
 - Adopt pytask's typed configuration schema. `plugins.latex.infer_dependencies` is now
   configured in `[tool.pytask.plugins.latex]`; the legacy flat key
-  `infer_latex_dependencies` remains supported as a deprecated alias in pytask 0.8. It
-  can be moved with `pytask config migrate`, which remains available in pytask 0.9 and
-  is planned to be removed in pytask 0.10 unless still needed. Requires `pytask>=0.8.0`.
+  `infer_latex_dependencies` remains supported as a deprecated alias. It can be moved with `pytask config migrate`. Requires `pytask>=0.8.0`.
 
 - {pull}`152` logs latexmk commands at INFO and reports source and document paths,
   commands, and exit codes when latexmk fails.
