@@ -135,7 +135,7 @@ def test_describe_latex_plugin_options(runner):
     assert option["default"] is True
     assert option["commands"] == ["*"]
     assert option["cli_option"] is None
-    assert option["aliases"] == ["infer_latex_dependencies"]
+    assert option["deprecated_aliases"] == ["infer_latex_dependencies"]
     assert option["plugin"] == "latex"
 
 
