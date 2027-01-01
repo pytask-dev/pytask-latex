@@ -30,6 +30,7 @@ from pytask.tree_util import tree_leaves
 from pytask.tree_util import tree_map
 
 from pytask_latex import compilation_steps as cs
+from pytask_latex.config import INFER_DEPENDENCIES
 from pytask_latex.utils import to_list
 
 if TYPE_CHECKING:
@@ -226,7 +227,7 @@ def pytask_collect_task(
 @hookimpl
 def pytask_collect_modify_tasks(session: Session, tasks: list[PTask]) -> None:
     """Add dependencies from from LaTeX documents to tasks."""
-    if session.config["infer_latex_dependencies"]:
+    if session.config[INFER_DEPENDENCIES]:
         all_products = {
             product.path
             for task in tasks
